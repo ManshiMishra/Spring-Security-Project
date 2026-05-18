@@ -9,7 +9,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-import com.security.spring_security.entity.Student;
+import com.security.spring_security.entity.Person;
 
 public class UserDetailsCreation implements UserDetails{
 
@@ -17,13 +17,13 @@ public class UserDetailsCreation implements UserDetails{
     private String password;
     List<GrantedAuthority>authorities;
 
-    public UserDetailsCreation(Student student){
-        this.username=student.getName();
-        this.password=student.getStudentPassword();
-        String[] ls=student.getRole().split(",");
+    public UserDetailsCreation(Person person){
+        this.username=person.getEmail();
+        this.password=person.getPersonPassword();
+        String[] ls=person.getRole().split(",");
         List<GrantedAuthority>grantedAuthorities=new ArrayList<>();
         for (String roles : ls) {
-            SimpleGrantedAuthority sga=new SimpleGrantedAuthority(roles);
+            SimpleGrantedAuthority sga=new SimpleGrantedAuthority("ROLE_" + roles.trim());
             grantedAuthorities.add(sga);
 
         }
@@ -31,17 +31,17 @@ public class UserDetailsCreation implements UserDetails{
     }
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        throw new UnsupportedOperationException("Unimplemented method 'getAuthorities'");
+        return authorities;
     }
 
     @Override
     public @Nullable String getPassword() {
-        throw new UnsupportedOperationException("Unimplemented method 'getPassword'");
+        return password;
     }
 
     @Override
     public String getUsername() {
-        throw new UnsupportedOperationException("Unimplemented method 'getUsername'");
+        return username;
     }
 
 }

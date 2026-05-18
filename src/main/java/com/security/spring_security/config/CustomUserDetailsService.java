@@ -5,21 +5,21 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
-import com.security.spring_security.entity.Student;
-import com.security.spring_security.repository.StrudentRepo;
+import com.security.spring_security.entity.Person;
+import com.security.spring_security.repository.PersonRepo;
 
 public class CustomUserDetailsService implements UserDetailsService{
 
     @Autowired
-    private StrudentRepo strudentRepo;
+    private PersonRepo personRepo;
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        Student student=strudentRepo.findByEmail(email);
-        if(student==null){
+        Person person=personRepo.findByEmail(email);
+        if(person==null){
             throw new RuntimeException("User Doesn't exist!");
         }
 
-        return new UserDetailsCreation(student);
+        return new UserDetailsCreation(person);
     }
 
 }

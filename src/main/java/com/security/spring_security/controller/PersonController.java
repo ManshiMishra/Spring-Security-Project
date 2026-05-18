@@ -6,30 +6,30 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.security.spring_security.entity.Student;
-import com.security.spring_security.service.StudentService;
+import com.security.spring_security.entity.Person;
+import com.security.spring_security.service.PersonService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 
 @RestController
-@RequestMapping("/student")
-public class StudentController {
+@RequestMapping("/person")
+public class PersonController {
     
-    private StudentService stService;
+    private PersonService pService;
 
     private final PasswordEncoder passwordEncoder;
 
-    public StudentController(PasswordEncoder passEncoder, StudentService studentService){
-        this.stService=studentService;
+    public PersonController(PasswordEncoder passEncoder, PersonService personService){
+        this.pService=personService;
         this.passwordEncoder=passEncoder;
     }
 
-    @PostMapping("addStudent")
-    public ResponseEntity<String> postAddStudent(@RequestBody Student entity) {
+    @PostMapping("addPerson")
+    public ResponseEntity<String> postAddPerson(@RequestBody Person entity) {
         try {
-            entity.setStudentPassword(passwordEncoder.encode(entity.getStudentPassword()));
-            stService.addNewStudent(entity);
+            entity.setPersonPassword(passwordEncoder.encode(entity.getPersonPassword()));
+            pService.addNewPerson(entity);
             return ResponseEntity.ok().body(entity.getName()+" Added!");
         } catch (Exception e) {
             return ResponseEntity.badRequest().body("Invalid data entered");
